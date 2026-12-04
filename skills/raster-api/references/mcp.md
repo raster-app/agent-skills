@@ -46,7 +46,7 @@ Read
 | ---------------- | ----------------------------------------------------- |
 | `list_libraries` | Libraries in an organization.                         |
 | `get_library`    | One library: asset counts and tags.                   |
-| `list_assets`    | Assets in one library, newest first (`tags`, `approval`, `mediaType`, `uploaderRef`, `uploader` filters). Returns `pageInfo { hasNextPage, total, nextCursor }`; pass `nextCursor` as `after` for the next page. |
+| `list_assets`    | Assets in one library, newest first (`tags`, `approval`, `mediaType`, `uploaderRef`, `uploader` filters; `stacked`). Returns `pageInfo { hasNextPage, total, nextCursor }`; pass `nextCursor` as `after` for the next page. |
 | `search_assets`  | Ranked search across authorized libraries (highlights). |
 | `list_saved_searches` | Saved searches you can read (OAuth connection only). |
 | `search_saved_search` | Run a saved search by its `id` (OAuth connection only). |
@@ -66,6 +66,10 @@ Write
 | `transfer_assets`          | Move assets between libraries in the org.        |
 | `delete_assets`            | Soft-delete up to 100 (recoverable from trash for 30 days). |
 | `promote_variant`          | Make a variant the asset's default, at the asset's existing URL. |
+| `get_stack`                | One stack with its assets, pick first (OAuth only). |
+| `set_stack_pick`           | Choose a stack's pick, or `null` to hand it back to Raster (OAuth only). |
+| `remove_from_stack`        | Take an asset out of its stack for good (OAuth only). |
+| `set_stack_signal`         | Store your app's score for an asset (OAuth only). |
 
 Structure
 

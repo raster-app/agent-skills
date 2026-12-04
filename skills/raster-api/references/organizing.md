@@ -44,6 +44,24 @@ trimming and no rewrite. Pass an empty string to clear it. It echoes back
 - `approved` and `needs_changes` email the asset's uploader, unless the uploader
   set the approval.
 
+## Stacks
+
+Raster groups shots of one moment, such as a burst, into a stack and shows one,
+its pick. Every asset carries `stackId`, `isStackPick` and `stackSize`; list with
+`stacked=true` (MCP `stacked`) to get each stack once, as its pick.
+
+- `get_stack` (REST `GET .../stacks/:stackId`) returns the stack with its
+  assets, pick first.
+- `set_stack_pick` (REST `PUT .../stacks/:stackId/pick`) makes one member the
+  pick; `assetId: null` (REST `DELETE .../pick`) hands it back to Raster.
+- `remove_from_stack` (REST `DELETE .../stacks/:stackId/assets/:assetId`) takes
+  an asset out for good; Raster never groups it again.
+- `set_stack_signal` (REST `PUT .../assets/:assetId/stack-signal`) stores your
+  app's score for an asset; a higher score makes it likelier to be the pick.
+- Every stack call needs an OAuth connection and a paid plan: an API key fails
+  with `403 FORBIDDEN`, a free plan with `403 PAID_PLAN_REQUIRED`. Surface it to
+  the user; don't retry.
+
 ## Transfer between libraries
 
 `transfer_assets` (REST `POST .../assets/transfer`) moves

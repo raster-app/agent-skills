@@ -105,8 +105,8 @@ references).
    Set `uploader` to record which of your own users an API-key upload is for.
 4. Organize with `tag_assets`, `untag_assets`, and `update_asset_description` to
    make assets findable, `transfer_assets` to move them, `delete_assets` to trash
-   them, and `set_asset_approval` to record a review decision (OAuth connections
-   only).
+   them, `set_asset_approval` to record a review decision, and the stack tools to choose
+   which shot of a burst shows (OAuth connections only).
 5. Hand back each asset's permanent CDN `url` and the library URL
    (`raster.app/<organizationId>/<libraryId>`) to the user.
 

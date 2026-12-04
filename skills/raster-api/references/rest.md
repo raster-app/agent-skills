@@ -34,7 +34,7 @@ including ones created later.
 | `POST`   | `/organizations/:orgId/libraries`                          | Create a library (`name`; optional `slug`).                |
 | `GET`    | `/organizations/:orgId/libraries/:libraryId`               | Get one library (`assetsCount`, `trashCount`, tags).       |
 | `PATCH`  | `/organizations/:orgId/libraries/:libraryId`               | Rename (`name`).                                           |
-| `GET`    | `/organizations/:orgId/libraries/:libraryId/assets`        | List assets, newest first (`?tags=a,b`, `?approval=`, `?mediaType=image`, `?uploaderRef=`, `?uploader=external`; paginate). |
+| `GET`    | `/organizations/:orgId/libraries/:libraryId/assets`        | List assets, newest first (`?tags=a,b`, `?approval=`, `?mediaType=image`, `?uploaderRef=`, `?uploader=external`, `?stacked=true`; paginate). |
 | `GET`    | `/organizations/:orgId/libraries/:libraryId/assets/:assetId` | Get one asset.                                           |
 | `GET`    | `/organizations/:orgId/libraries/:libraryId/tags`          | List a library's tags.                                     |
 | `POST`   | `/organizations/:orgId/libraries/:libraryId/assets`        | Upload (multipart; max 20 files).                          |
@@ -45,6 +45,10 @@ including ones created later.
 | `PATCH`  | `/organizations/:orgId/libraries/:libraryId/assets/:assetId/approval` | Set `approval` (`state`, `note`; OAuth token only). |
 | `POST`   | `/organizations/:orgId/libraries/:libraryId/assets/transfer` | Move (source `:libraryId` → body `targetLibraryId`, `assetIds`). |
 | `POST`   | `/organizations/:orgId/libraries/:libraryId/assets/:assetId/promote` | Make a variant the asset's default (`variantId`). |
+| `GET`    | `/organizations/:orgId/libraries/:libraryId/stacks/:stackId` | One stack with its assets, pick first (OAuth token only). |
+| `PUT`    | `/organizations/:orgId/libraries/:libraryId/stacks/:stackId/pick` | Choose the stack's pick (`assetId`); `DELETE` hands it back to Raster. |
+| `DELETE` | `/organizations/:orgId/libraries/:libraryId/stacks/:stackId/assets/:assetId` | Take an asset out of its stack for good. |
+| `PUT`    | `/organizations/:orgId/libraries/:libraryId/assets/:assetId/stack-signal` | Store your app's score for an asset (`value`). |
 | `GET`    | `/organizations/:orgId/search/assets?q=`                   | Search across authorized libraries.                        |
 | `POST`   | `/libraries`                                               | Anonymous create, no `Authorization` (see no-account.md). |
 
